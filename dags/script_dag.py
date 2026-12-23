@@ -2,6 +2,9 @@ from airflow import DAG
 from airflow.providers.standard.operators.bash import BashOperator
 from datetime import datetime
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT_PATH = os.path.join(BASE_DIR, "scripts", "script.py")
+
 default_args = {
 	'owner': 'temin',
 	'depends_on_past': False,
@@ -16,7 +19,7 @@ dag = DAG('hello_dag',
 
 t1 = BashOperator(
 	task_id='bash_task',
-	bash_command="python3 scripts/script.py",
+	bash_command=f"python3 {SCRIPT_PATH}",
 	dag=dag
 )
 
