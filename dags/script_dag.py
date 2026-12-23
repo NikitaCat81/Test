@@ -1,9 +1,10 @@
+import os
 from airflow import DAG
 from airflow.providers.standard.operators.bash import BashOperator
 from datetime import datetime
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT_PATH = os.path.join(BASE_DIR, "scripts", "script.py")
+DAG_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_PATH = os.path.join(DAG_DIR, "scripts", "script.py")
 
 default_args = {
 	'owner': 'temin',

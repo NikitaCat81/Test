@@ -1,8 +1,12 @@
+import os
 import pandas as pd
 import random
 import vk_api
 
-df = pd.read_csv(r"ads_data_121288 - ads_data_121288.csv")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(BASE_DIR, "ads_data_121288 - ads_data_121288.csv")
+
+df = pd.read_csv(csv_path)
 
 views_01 = df.query("event == 'view' and date == '2019-04-01'")["time"].count()
 cliks_01 = df.query("event == 'click' and date == '2019-04-01'")["time"].count()
